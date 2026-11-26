@@ -1,4 +1,4 @@
-# Como funciona (para o analista)
+# AS IS — Como funciona (para o analista)
 
 O gestor do órgão cuida da carta no **Admin** (Administração de Serviços). O envio para o gov.br acontece sozinho,
 nos bastidores, cada vez que ele salva. Este é o caminho, tela a tela.

@@ -45,6 +45,9 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -55,8 +58,10 @@ markdown_extensions:
 
 
 nav:
-  - Em 1 minuto: index.md
-  - Como funciona (analista): como-funciona.md
-  - Para o dev: para-o-dev.md
-  - Roteiro para o CMS da X-VIA: roteiro-cms.md
+  - Início: index.md
+  - AS IS (Admin da EDS):
+      - Como funciona (analista): como-funciona.md
+      - Implementação (dev): implementacao.md
+      - Endpoints da API: endpoints.md
+  - Do AS IS ao TO BE: to-be.md
   - "Apresentação (passo a passo)": https://fabioramos-02.github.io/sincronizacao-carta-govbr/apresentacao/

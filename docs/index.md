@@ -24,13 +24,19 @@ flowchart LR
   E --> F[Admin guarda o id]
 ```
 
+## AS IS e TO BE
+
+Este guia é o **AS IS**: mostra como o Admin da EDS faz a sincronização **hoje**. O mapeamento vai servir de base
+para o **TO BE**, o CMS da X-VIA, que substitui o Admin. O que já está decidido para o TO BE e o que falta estão
+em [Do AS IS ao TO BE](to-be.md).
+
 ## Para quem é
 
 | Você é | Leia |
 |---|---|
 | Analista de negócio | [Como funciona](como-funciona.md): o que o gestor faz no Admin e o que acontece no gov.br |
-| Dev | [Para o dev](para-o-dev.md): arquivos, payload campo a campo, regras e erros |
-| Quem vai levar isso para o CMS da X-VIA | [Roteiro para o CMS](roteiro-cms.md): o que repetir e o que falta decidir |
+| Dev | [Implementação](implementacao.md): arquivos, código, regra e fila. [Endpoints](endpoints.md): cada chamada, com payload |
+| Quem vai fazer o TO BE no CMS da X-VIA | [Do AS IS ao TO BE](to-be.md): decisões já tomadas, comparação e checklist |
 
 A [apresentação](apresentacao/index.html) mostra o mesmo passo a passo em slides.
 

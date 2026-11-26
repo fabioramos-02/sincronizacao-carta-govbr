@@ -6,6 +6,7 @@
 <title>Carta no gov.br — passo a passo</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/white.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/highlight/monokai.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
 <style>
   :root { --azul: #004f9f; --azul-escuro: #00305f; --azul-claro: #e6eef7; --verde: #168821; --amarelo: #ffcd07; --tinta: #1b1f24; --cinza: #5c6670; }
@@ -26,6 +27,11 @@
   .reveal .fluxo span { background: var(--azul-claro); border: 2px solid var(--azul); border-radius: 10px; padding: .5em .8em; }
   .reveal .fluxo b { color: var(--azul); font-size: 1.4em; }
   .reveal a { color: var(--azul); }
+  .reveal .selo { position: absolute; top: 0; right: 0; background: var(--amarelo); color: var(--tinta); font-weight: 700; font-size: .5em; padding: .15em .6em; border-radius: 6px; }
+  .reveal pre { width: 100%; font-size: .58em; box-shadow: none; }
+  .reveal pre code { max-height: 460px; padding: .8em; border-radius: 8px; background: #0f1b2b; color: #e6eef7; }
+  .reveal .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; text-align: left; font-size: .62em; }
+  .reveal .duas h3 { font-size: 1.1em; }
 </style>
 </head>
 <body>
@@ -33,7 +39,7 @@
 
 <section data-background-color="#00305f" class="capa">
   <h1 style="color:#fff">Como a carta de serviço chega ao gov.br</h1>
-  <p style="color:#fff">O Admin do Portal Único, passo a passo</p>
+  <p style="color:#fff">AS IS: o Admin do Portal Único (EDS), passo a passo — base para o TO BE no CMS da X-VIA</p>
   <p class="nota" style="color:#cfe0f3">SETDIG — Secretaria-Executiva de Transformação Digital · SGD</p>
 </section>
 
@@ -92,22 +98,102 @@
 </section>
 
 <section>
-  <h2>Atenção</h2>
-  <div class="alerta">Se o envio falhar, a carta é salva no Admin assim mesmo. O erro fica só no log: <b>ninguém é avisado</b> e não há nova tentativa automática.</div>
-  <br>
-  <div class="alerta">O gov.br organiza a carta <b>por etapa</b>. O portal novo da X-VIA organiza <b>por canal</b>. Falta decidir a conversão.</div>
+  <span class="selo">AS IS · dev</span>
+  <h2>Implementação no Admin (k0802-admin)</h2>
+  <div class="fluxo">
+    <span><b style="font-size:1em">Gatilho</b><br>signal post_save<br>Servicos · Jornada</span><b>→</b>
+    <span><b style="font-size:1em">Regra</b><br>govbr_service_<br>integration_handler</span><b>→</b>
+    <span><b style="font-size:1em">Fila</b><br>Celery<br>govbr_service_task</span><b>→</b>
+    <span><b style="font-size:1em">Cliente</b><br>GovBrServices<br>GovBrSteps</span><b>→</b>
+    <span><b style="font-size:1em">Grava</b><br>id_servico_govbr<br>id_etapa_govbr</span>
+  </div>
+  <p class="nota">Token do Serpro em cache por 12 h. Variáveis: GOVBR_SERVICE_URL, _USER, _PASSWORD e PORTAL_URL.</p>
 </section>
 
 <section>
-  <h2>Para levar ao CMS da X-VIA</h2>
-  <ol style="font-size:.7em">
-    <li>Credencial do Serpro no ambiente do CMS</li>
-    <li>Código da categoria gov.br em cada categoria</li>
-    <li>Guardar o id do serviço e de cada etapa</li>
-    <li>Enviar ao publicar, numa fila: criar, editar ou despublicar</li>
-    <li>Mostrar o erro para quem publicou</li>
-    <li>Herdar os ids que já existem, para não duplicar</li>
-  </ol>
+  <span class="selo">AS IS · dev</span>
+  <h2>A regra que decide a operação</h2>
+<pre><code class="language-python" data-trim>
+def govbr_service_integration_handler(service, operation=None):
+    if service.ativo and not service.id_servico_govbr and service.tema.id_categoria_govbr:
+        govbr_service_integration(service, "inserir")
+    elif service.ativo and service.id_servico_govbr and service.tema.id_categoria_govbr:
+        govbr_service_integration(service, "editar")
+    elif (not service.ativo or not service.tema.id_categoria_govbr) and service.id_servico_govbr:
+        govbr_service_integration(service, "despublicar")
+</code></pre>
+  <p class="nota">gerenciamento/utils/govbr_service_integration.py — roda a cada save da carta.</p>
+</section>
+
+<section>
+  <span class="selo">AS IS · endpoints</span>
+  <h2>Endpoints da API do gov.br (Serpro)</h2>
+  <table>
+    <tr><th>Operação</th><th>Método</th><th>Caminho</th></tr>
+    <tr><td>Autenticar</td><td>POST</td><td>/autenticar</td></tr>
+    <tr><td>Inserir serviço</td><td>POST</td><td>/servicoEstadual/inserir</td></tr>
+    <tr><td>Editar serviço</td><td>PUT</td><td>/servicoEstadual/editar/{id}</td></tr>
+    <tr><td>Publicar · Despublicar</td><td>PUT</td><td>/servicoEstadual/publicar|despublicar/{id}</td></tr>
+    <tr><td>Excluir serviço</td><td>DELETE</td><td>/servicoEstadual/excluir/{id}</td></tr>
+    <tr><td>Obter serviço</td><td>GET</td><td>/servicoEstadual/{id}</td></tr>
+    <tr><td>Inserir etapa</td><td>POST</td><td>/servicoEstadual/etapa/inserir</td></tr>
+    <tr><td>Editar · Excluir etapa</td><td>PUT · DELETE</td><td>/servicoEstadual/etapa/editar|excluir/{id}</td></tr>
+  </table>
+  <p class="nota">Token volta no cabeçalho authorization. Sucesso: {"resposta": id}.</p>
+</section>
+
+<section>
+  <span class="selo">AS IS · endpoints</span>
+  <h2>Payload do serviço e da etapa</h2>
+  <div class="duas">
+<pre><code class="language-json" data-trim>
+{
+  "uf": "MS",
+  "idCategoria": 9,
+  "nomeServico": "Título - ÓRGÃO - SETOR",
+  "descricaoServico": "...",
+  "statusServico": "P",
+  "tagsServico": "a | b | c",
+  "nomesPopulares": "...",
+  "solicitanteServico": "Cidadão, Empresa",
+  "url": "ms.gov.br/&lt;categoria&gt;/&lt;slug&gt;",
+  "linkServicoDigital": "(igual à url)",
+  "contato": "(67) 0000-0000"
+}
+</code></pre>
+<pre><code class="language-json" data-trim>
+{
+  "idServico": 16551,
+  "ordemEtapa": 1,
+  "nomeEtapa": "Preencher o formulário",
+  "descricaoEtapa": "...",
+  "canaisPrestacaoEtapa": "Online | Presencial",
+  "documentacaoEtapa": "",
+  "tempoDuracao": ""
+}
+</code></pre>
+  </div>
+</section>
+
+<section>
+  <h2>Atenção</h2>
+  <div class="alerta">Se o envio falhar, a carta é salva no Admin assim mesmo. O erro fica só no log: <b>ninguém é avisado</b> e não há nova tentativa automática.</div>
+  <br>
+  <div class="alerta">O gov.br organiza a carta <b>por etapa</b>. O portal novo da X-VIA organiza <b>por canal</b>. Decidido em 05/11/2026: no TO BE vai um canal só por etapa, pela prioridade Digital &gt; Semipresencial &gt; Presencial.</div>
+</section>
+
+<section>
+  <span class="selo">TO BE</span>
+  <h2>Do AS IS ao TO BE</h2>
+  <table>
+    <tr><th>Tema</th><th>AS IS (Admin EDS)</th><th>TO BE (CMS X-VIA)</th></tr>
+    <tr><td>Quando envia</td><td>A cada save</td><td>Na aprovação do Aprovador</td></tr>
+    <tr><td>Canais da etapa</td><td>Todos</td><td>Um só: Digital &gt; Semipresencial &gt; Presencial</td></tr>
+    <tr><td>Erro</td><td>Só no log</td><td>Visível para quem publicou <i>(proposta)</i></td></tr>
+    <tr><td>Categoria gov.br</td><td>No tema</td><td>A definir no CMS</td></tr>
+    <tr><td>Ids do gov.br</td><td>No banco do Admin</td><td>Herdar na migração <i>(a definir)</i></td></tr>
+  </table>
+  <p class="nota">Decisões: pacote TO BE da carta (#1346152) e Duda, 05/11/2026 (#1373644, #1372623).</p>
 </section>
 
 <section data-background-color="#00305f">
@@ -118,6 +204,7 @@
 
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
-<script>Reveal.initialize({ hash: true, slideNumber: true, width: 1280, height: 800 });</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/highlight/highlight.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, width: 1280, height: 800, plugins: [RevealHighlight] });</script>
 </body>
 </html>
