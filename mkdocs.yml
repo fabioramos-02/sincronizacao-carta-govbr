@@ -1,0 +1,62 @@
+site_name: Sincronização da carta com o gov.br
+site_description: Como o Admin do Portal Único (EDS) envia a carta de serviço ao gov.br — guia para o analista de negócio e para o dev.
+site_author: SETDIG — Secretaria-Executiva de Transformação Digital
+site_url: https://fabioramos-02.github.io/sincronizacao-carta-govbr/
+
+docs_dir: docs
+
+theme:
+  name: material
+  language: pt-BR
+  logo: assets/img/segov-logo.svg
+  favicon: assets/img/brasao-ms.svg
+  font: false
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Modo escuro
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Modo claro
+  features:
+    - navigation.sections
+    - navigation.top
+    - toc.follow
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+extra_css:
+  - assets/css/segov.css
+
+extra:
+  generator: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+
+nav:
+  - Em 1 minuto: index.md
+  - Como funciona (analista): como-funciona.md
+  - Para o dev: para-o-dev.md
+  - Roteiro para o CMS da X-VIA: roteiro-cms.md
+  - "Apresentação (passo a passo)": https://fabioramos-02.github.io/sincronizacao-carta-govbr/apresentacao/

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta no gov.br — passo a passo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/white.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --azul: #004f9f; --azul-escuro: #00305f; --azul-claro: #e6eef7; --verde: #168821; --amarelo: #ffcd07; --tinta: #1b1f24; --cinza: #5c6670; }
+  .reveal { font-family: "Open Sans", sans-serif; color: var(--tinta); font-size: 30px; }
+  .reveal h1, .reveal h2, .reveal h3 { font-family: Roboto, sans-serif; color: var(--azul-escuro); text-transform: none; letter-spacing: 0; }
+  .reveal h1 { font-size: 1.9em; font-weight: 900; }
+  .reveal h2 { font-size: 1.35em; font-weight: 900; }
+  .reveal .passo { display: inline-block; background: var(--azul); color: #fff; border-radius: 999px; padding: .1em .7em; font-size: .6em; font-weight: 700; margin-bottom: .4em; }
+  .reveal img.print { max-height: 52vh; border: 1px solid #d5dde6; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,48,95,.15); }
+  .reveal .nota { color: var(--cinza); font-size: .65em; }
+  .reveal .alerta { background: #fff7d6; border-left: 6px solid var(--amarelo); padding: .4em .8em; text-align: left; font-size: .7em; border-radius: 6px; }
+  .reveal table { font-size: .62em; margin: 0 auto; }
+  .reveal table th { background: var(--azul); color: #fff; }
+  .reveal table td, .reveal table th { padding: .35em .7em; border-bottom: 1px solid #d5dde6; }
+  .reveal .capa { background: var(--azul-escuro); }
+  .reveal .capa h1, .reveal .capa p { color: #fff; }
+  .reveal .fluxo { display: flex; gap: .5em; justify-content: center; align-items: center; font-size: .6em; flex-wrap: wrap; }
+  .reveal .fluxo span { background: var(--azul-claro); border: 2px solid var(--azul); border-radius: 10px; padding: .5em .8em; }
+  .reveal .fluxo b { color: var(--azul); font-size: 1.4em; }
+  .reveal a { color: var(--azul); }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section data-background-color="#00305f" class="capa">
+  <h1 style="color:#fff">Como a carta de serviço chega ao gov.br</h1>
+  <p style="color:#fff">O Admin do Portal Único, passo a passo</p>
+  <p class="nota" style="color:#cfe0f3">SETDIG — Secretaria-Executiva de Transformação Digital · SGD</p>
+</section>
+
+<section>
+  <h2>Em uma frase</h2>
+  <p>Cada vez que o gestor <b>salva</b> a carta no Admin, ela é enviada ao portal de serviços do gov.br. Ninguém aperta botão de sincronizar.</p>
+  <div class="fluxo">
+    <span>Gestor salva</span><b>→</b><span>Admin decide<br>criar, editar ou despublicar</span><b>→</b><span>Fila de tarefas</span><b>→</b><span>API do gov.br<br>(Serpro)</span><b>→</b><span>id volta e fica guardado</span>
+  </div>
+</section>
+
+<section>
+  <div class="passo">Passo 1</div>
+  <h2>A categoria tem o código do gov.br</h2>
+  <img class="print" src="../assets/prints/01-categoria-govbr.jpg" alt="Tela Gerenciar Categoria com o campo Categoria gov.br">
+  <p class="nota">Gerenciar → Categorias. Sem a Categoria gov.br, nenhuma carta da categoria vai.</p>
+</section>
+
+<section>
+  <div class="passo">Passo 2</div>
+  <h2>O gestor cadastra ou edita a carta</h2>
+  <img class="print" src="../assets/prints/03-editar-servico.jpg" alt="Formulário Gerenciar Serviço">
+  <p class="nota">Gerenciar → Serviços. Nome, público, categoria, órgão, descrição e palavras-chave.</p>
+</section>
+
+<section>
+  <div class="passo">Passo 3</div>
+  <h2>Ao salvar, o Admin decide</h2>
+  <table>
+    <tr><th>A carta está…</th><th>No gov.br</th></tr>
+    <tr><td>Ativa e nunca enviada</td><td><b>Cria</b> e recebe um id</td></tr>
+    <tr><td>Ativa e já enviada</td><td><b>Atualiza</b></td></tr>
+    <tr><td>Inativa ou sem categoria gov.br</td><td><b>Despublica</b></td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="passo">Passo 4</div>
+  <h2>As etapas vão depois da carta</h2>
+  <img class="print" src="../assets/prints/04-etapas-id-govbr.jpg" alt="Etapas da carta com a coluna ID gov.br">
+  <p class="nota">Aba Etapas. Cada etapa só vai quando a carta já tem o id do gov.br, e recebe o próprio id.</p>
+</section>
+
+<section>
+  <h2>O que vai para o gov.br</h2>
+  <table>
+    <tr><th>Serviço</th><th>Etapa</th></tr>
+    <tr><td>Nome + sigla do órgão e do setor</td><td>Ordem</td></tr>
+    <tr><td>Descrição</td><td>Título</td></tr>
+    <tr><td>Categoria gov.br</td><td>Conteúdo</td></tr>
+    <tr><td>Palavras-chave e nome popular</td><td>Canais de prestação</td></tr>
+    <tr><td>Público</td><td></td></tr>
+    <tr><td>Link da carta no ms.gov.br</td><td></td></tr>
+    <tr><td>Telefone do órgão</td><td></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Atenção</h2>
+  <div class="alerta">Se o envio falhar, a carta é salva no Admin assim mesmo. O erro fica só no log: <b>ninguém é avisado</b> e não há nova tentativa automática.</div>
+  <br>
+  <div class="alerta">O gov.br organiza a carta <b>por etapa</b>. O portal novo da X-VIA organiza <b>por canal</b>. Falta decidir a conversão.</div>
+</section>
+
+<section>
+  <h2>Para levar ao CMS da X-VIA</h2>
+  <ol style="font-size:.7em">
+    <li>Credencial do Serpro no ambiente do CMS</li>
+    <li>Código da categoria gov.br em cada categoria</li>
+    <li>Guardar o id do serviço e de cada etapa</li>
+    <li>Enviar ao publicar, numa fila: criar, editar ou despublicar</li>
+    <li>Mostrar o erro para quem publicou</li>
+    <li>Herdar os ids que já existem, para não duplicar</li>
+  </ol>
+</section>
+
+<section data-background-color="#00305f">
+  <h2 style="color:#fff">Guia completo</h2>
+  <p style="color:#fff"><a style="color:#ffcd07" href="../">fabioramos-02.github.io/sincronizacao-carta-govbr</a></p>
+  <p class="nota" style="color:#cfe0f3">Para o analista, para o dev e o roteiro para o CMS</p>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: true, width: 1280, height: 800 });</script>
+</body>
+</html>
