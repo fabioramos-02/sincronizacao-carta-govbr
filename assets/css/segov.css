@@ -1,0 +1,231 @@
+/* SEGOV / SETDIG — Design System overrides for Material for MkDocs */
+
+:root {
+  --segov-primary:    #004f9f;
+  --segov-primary-dk: #003a76;
+  --segov-primary-lt: #1a67b5;
+  --segov-darkgray:   #30302e;
+  --segov-white:      #ffffff;
+
+  --segov-font-sans: system-ui, -apple-system, "Segoe UI", Roboto,
+                     "Helvetica Neue", "Noto Sans", "Liberation Sans",
+                     Arial, sans-serif, "Apple Color Emoji",
+                     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+/* --- Material theme color overrides --- */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color:        var(--segov-primary);
+  --md-primary-fg-color--light: var(--segov-primary-lt);
+  --md-primary-fg-color--dark:  var(--segov-primary-dk);
+  --md-primary-bg-color:        var(--segov-white);
+
+  --md-accent-fg-color:         var(--segov-primary-lt);
+
+  --md-default-fg-color:        var(--segov-darkgray);
+  --md-default-fg-color--light: #4a4a47;
+  --md-default-fg-color--lighter: #8a8a85;
+
+  --md-typeset-a-color:         var(--segov-primary);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color:        var(--segov-primary-lt);
+  --md-primary-fg-color--light: #4a8fd0;
+  --md-primary-fg-color--dark:  var(--segov-primary);
+  --md-primary-bg-color:        #ffffff;
+
+  --md-accent-fg-color:         #6ba6d9;
+
+  --md-default-bg-color:        #1a1a1e;
+  --md-default-fg-color:        #e6ecf1;
+  --md-default-fg-color--light: #c3c9d0;
+  --md-default-fg-color--lighter: #8a9099;
+  --md-default-fg-color--lightest: #4a5058;
+
+  --md-typeset-color:           #e6ecf1;
+  --md-typeset-a-color:         #6ba6d9;
+  --md-code-bg-color:           #262a30;
+  --md-code-fg-color:           #dce3ea;
+}
+
+/* --- Typography --- */
+body,
+.md-typeset {
+  font-family: var(--segov-font-sans);
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-family: var(--segov-font-sans);
+  font-weight: 700;
+}
+
+/* Light scheme headings */
+[data-md-color-scheme="default"] .md-typeset h1 {
+  font-size: 2rem;
+  color: var(--segov-darkgray);
+  border-bottom: 3px solid var(--segov-primary);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+[data-md-color-scheme="default"] .md-typeset h2 {
+  color: var(--segov-primary);
+  margin-top: 2rem;
+}
+[data-md-color-scheme="default"] .md-typeset h3,
+[data-md-color-scheme="default"] .md-typeset h4,
+[data-md-color-scheme="default"] .md-typeset h5,
+[data-md-color-scheme="default"] .md-typeset h6 {
+  color: var(--segov-darkgray);
+}
+
+/* Dark (slate) scheme headings — high contrast on dark bg */
+[data-md-color-scheme="slate"] .md-typeset h1 {
+  font-size: 2rem;
+  color: #ffffff;
+  border-bottom: 3px solid #4a8fd0;
+  padding-bottom: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+[data-md-color-scheme="slate"] .md-typeset h2 {
+  color: #6ba6d9;
+  margin-top: 2rem;
+}
+[data-md-color-scheme="slate"] .md-typeset h3,
+[data-md-color-scheme="slate"] .md-typeset h4,
+[data-md-color-scheme="slate"] .md-typeset h5,
+[data-md-color-scheme="slate"] .md-typeset h6 {
+  color: #e6ecf1;
+}
+
+/* --- Header (top bar) --- */
+.md-header {
+  background-color: var(--segov-primary);
+  color: var(--segov-white);
+}
+
+.md-header__title {
+  font-weight: 700;
+}
+
+/* Logo — force visible in all breakpoints + tint white (source SVG is #004F9E on blue header) */
+.md-header__button.md-logo {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 0.4rem 0.6rem;
+  margin: 0;
+}
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 1.8rem;
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+/* Drawer logo (sidebar) stays original color on light bg */
+.md-nav__title .md-nav__button.md-logo img,
+.md-nav__title .md-nav__button.md-logo svg {
+  height: 3rem;
+  width: auto;
+  filter: none;
+}
+
+/* --- Navigation tabs --- */
+.md-tabs {
+  background-color: var(--segov-primary-dk);
+}
+
+/* --- Sidebar links --- */
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--segov-primary);
+  font-weight: 700;
+}
+
+/* --- Tables --- */
+.md-typeset table:not([class]) {
+  border: 1px solid #e0e0e0;
+  font-size: 0.85rem;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--segov-primary);
+  color: var(--segov-white);
+  font-weight: 700;
+}
+
+.md-typeset table:not([class]) tr:nth-child(even) {
+  background-color: #f6f9fc;
+}
+
+/* --- Code blocks --- */
+[data-md-color-scheme="default"] .md-typeset code {
+  background-color: rgba(0, 79, 159, 0.08);
+  color: var(--segov-primary-dk);
+}
+[data-md-color-scheme="slate"] .md-typeset code {
+  background-color: #262a30;
+  color: #6ba6d9;
+}
+
+/* --- Tables — dark mode --- */
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) {
+  border-color: #3a3f47;
+}
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background-color: var(--segov-primary);
+  color: #ffffff;
+}
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) tr:nth-child(even) {
+  background-color: #23272d;
+}
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) td {
+  color: #e6ecf1;
+  border-color: #3a3f47;
+}
+
+/* --- Admonitions — SEGOV blue accents --- */
+.md-typeset .admonition,
+.md-typeset details {
+  border-left: 4px solid var(--segov-primary);
+}
+
+/* --- Footer --- */
+.md-footer {
+  background-color: var(--segov-darkgray);
+}
+
+.md-footer-meta {
+  background-color: #1f1f1e;
+}
+
+/* --- Buttons --- */
+.md-typeset .md-button {
+  background-color: var(--segov-primary);
+  color: var(--segov-white);
+  border: 2px solid var(--segov-primary);
+  border-radius: 4px;
+}
+
+.md-typeset .md-button:hover {
+  background-color: var(--segov-primary-dk);
+  border-color: var(--segov-primary-dk);
+  color: var(--segov-white);
+}
+
+/* --- Homepage hero-ish adjustments --- */
+.md-content__inner {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+/* Página "Formulário: o que o cidadão vê": prints lado a lado, empilham no celular */
+.telas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.telas figure { margin: 0; }
+.telas img { width: 100%; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px; }
+.telas figcaption { font-size: .75rem; text-align: left; max-width: none; }

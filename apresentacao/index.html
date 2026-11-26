@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta no gov.br — AS IS</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@design-system-ms/ds-sis@0.6.1/dist/css/ds-sis.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Cores, fonte e raio vêm do Design System MS (@design-system-ms/ds-sis). Aqui só a composição dos slides. */
+  :root {
+    --azul: var(--color-primary-600);
+    --azul-escuro: var(--color-primary-900);
+    --azul-noite: var(--color-primary-1000);
+    --azul-claro: var(--color-primary-100);
+    --verde: var(--color-secondary-600);
+    --amarelo: var(--color-tertiary-500);
+    --tinta: var(--color-neutral-1000);
+    --cinza: var(--color-neutral-800);
+    --linha: var(--color-neutral-200);
+    --papel: var(--color-neutral-100);
+    --fonte: var(--font-family-default);
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  html, body { background: var(--papel); }
+  .reveal { font-family: var(--fonte); color: var(--tinta); font-size: 26px; }
+  .reveal .slides { text-align: left; }
+  .reveal .slides section { height: 100%; padding: 72px 88px 96px; box-sizing: border-box; }
+
+  /* faixa com as cores do Estado em todo slide */
+  .reveal .slides section::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 10px;
+    background: linear-gradient(90deg, var(--azul) 0 60%, var(--verde) 60% 85%, var(--amarelo) 85% 100%);
+  }
+  /* rodapé institucional */
+  .rodape {
+    position: absolute; left: 88px; right: 150px; bottom: 28px; display: flex; align-items: center;
+    justify-content: space-between; font-size: 14px; color: var(--cinza); border-top: 1px solid var(--linha); padding-top: 14px;
+  }
+  .rodape img { height: 34px; }
+  .rodape .onde { letter-spacing: .02em; }
+
+  .reveal h1, .reveal h2, .reveal h3 { font-family: var(--fonte); color: var(--azul-escuro); text-transform: none; letter-spacing: -0.01em; margin: 0 0 .5em; }
+  .reveal h1 { font-size: 64px; font-weight: 800; line-height: 1.05; }
+  .reveal h2 { font-size: 42px; font-weight: 800; line-height: 1.1; }
+  .reveal h3 { font-size: 24px; font-weight: 700; }
+  .reveal p, .reveal li { line-height: 1.45; }
+  .reveal .chapeu { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; }
+  .reveal .ds-tag { font-size: 14px; height: 26px; padding: 2px 12px; }
+  .tag-asis { background: var(--azul); color: #fff; }
+  .tag-tobe { background: var(--verde); color: #fff; }
+  .tag-dev  { background: var(--azul-claro); color: var(--azul-escuro); }
+  .tag-analista { background: var(--color-tertiary-100); color: var(--color-tertiary-900); }
+
+  /* capa e fechamento */
+  .reveal section.capa { background: var(--azul-escuro); color: #fff; padding: 0; }
+  .capa .grade { display: grid; grid-template-columns: 1.35fr 1fr; height: 100%; }
+  .capa .texto { padding: 110px 88px; display: flex; flex-direction: column; justify-content: center; }
+  .capa h1 { color: #fff; }
+  .capa .sub { font-size: 26px; color: var(--azul-claro); max-width: 30ch; }
+  .capa .assina { margin-top: 48px; font-size: 16px; color: #c9d8ea; }
+  .capa .painel { background: var(--azul); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .capa .painel::after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; border: 48px solid var(--amarelo); right: -230px; bottom: -230px; }
+  .capa .painel::before { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: var(--verde); left: -110px; top: -110px; }
+  .capa .painel .seta { position: relative; z-index: 1; color: #fff; font-size: 34px; font-weight: 800; line-height: 1.3; text-align: center; }
+  .reveal .capa .painel .seta b { display: block; font-size: 120px; color: var(--amarelo); line-height: 1; margin: 6px 0 14px; }
+  .capa .logo-branco { height: 48px; filter: brightness(0) invert(1); margin-bottom: 40px; align-self: flex-start; }
+
+  /* passo: número grande + print */
+  .passo { display: grid; grid-template-columns: 330px 1fr; gap: 48px; align-items: center; height: 100%; }
+  .passo .num { font-size: 160px; font-weight: 800; line-height: .9; color: transparent; -webkit-text-stroke: 3px var(--azul); }
+  .passo .lado p { font-size: 22px; color: var(--cinza); }
+  .print { width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--linha); box-shadow: 0 24px 48px -16px rgba(0,32,64,.35); }
+  .print-moldura { position: relative; }
+  .print-moldura::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; background: var(--azul-claro); border-radius: var(--radius-sm); z-index: -1; }
+
+  /* fluxo */
+  .fluxo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 40px; counter-reset: f; }
+  .fluxo div { position: relative; padding: 22px 18px 22px 22px; background: #fff; border: 2px solid var(--azul); border-right: none; font-size: 18px; min-height: 150px; }
+  .fluxo div:last-child { border-right: 2px solid var(--azul); background: var(--azul); color: #fff; }
+  .fluxo div::before { counter-increment: f; content: counter(f, decimal-leading-zero); display: block; font-weight: 800; font-size: 28px; color: var(--amarelo); -webkit-text-stroke: 1px var(--azul-escuro); margin-bottom: 8px; }
+  .reveal .fluxo b { display: block; font-size: 21px; font-weight: 800; color: var(--azul-escuro); margin-bottom: 6px; }
+  .fluxo div:last-child b { color: #fff; }
+  .fluxo code { font-family: var(--mono); font-size: 14px; }
+
+  /* tabelas do DS */
+  .reveal table.ds-table { font-size: 19px; margin: 0; }
+  .reveal .ds-table th { background: var(--azul); color: #fff; font-weight: 700; padding: 10px 14px; }
+  .reveal .ds-table td { padding: 9px 14px; border-bottom: 1px solid var(--linha); }
+  .reveal .ds-table tr:nth-child(even) td { background: var(--papel); }
+  .reveal .ds-table code { font-family: var(--mono); font-size: 16px; color: var(--azul-escuro); }
+  .metodo { display: inline-block; min-width: 64px; text-align: center; font-family: var(--mono); font-weight: 600; font-size: 14px; border-radius: 4px; padding: 2px 6px; color: #fff; }
+  .m-post { background: var(--verde); } .m-put { background: var(--azul); } .m-get { background: var(--cinza); } .m-del { background: var(--color-error-500); }
+
+  /* código */
+  .reveal pre { width: 100%; margin: 0; box-shadow: none; font-size: 17px; }
+  .reveal pre code { display: block; overflow: auto; white-space: pre; font-family: var(--mono); max-height: 470px; padding: 24px 28px; border-radius: var(--radius-sm); background: var(--azul-noite); color: #e6edf5; line-height: 1.55; border-left: 6px solid var(--amarelo); }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .legenda { font-size: 16px; color: var(--cinza); margin-top: 12px; font-family: var(--mono); }
+
+  /* alerta e decisão */
+  .avisos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .aviso { background: #fff; border-radius: var(--radius-sm); padding: 26px 28px; border-top: 6px solid var(--amarelo); box-shadow: 0 10px 30px -12px rgba(0,32,64,.25); font-size: 20px; }
+  .aviso b { color: var(--azul-escuro); display: block; font-size: 22px; margin-bottom: 8px; }
+  .aviso.ok { border-top-color: var(--verde); }
+  .reveal .ds-citacao { font-size: 22px; margin-top: 24px; }
+
+  .lista-checa { list-style: none; padding: 0; margin: 0; font-size: 21px; columns: 2; column-gap: 48px; }
+  .lista-checa li { padding: 8px 0 8px 40px; position: relative; break-inside: avoid; }
+  .lista-checa li::before { content: ""; position: absolute; left: 0; top: 12px; width: 22px; height: 22px; border: 3px solid var(--verde); border-radius: 4px; }
+
+  .reveal .slide-number { background: var(--azul-escuro); font-family: var(--fonte); font-size: 14px; }
+  .reveal .progress { color: var(--amarelo); height: 6px; }
+  .reveal .controls { color: var(--azul); }
+  @media (prefers-reduced-motion: reduce) { .reveal .slides section { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- 1 capa -->
+<section class="capa" data-background-color="#002040">
+  <div class="grade">
+    <div class="texto">
+      <img class="logo-branco" src="../assets/img/segov-logo.svg" alt="SEGOV — Governo de Mato Grosso do Sul">
+      <div class="chapeu"><span class="ds-tag tag-asis" style="background:var(--amarelo);color:var(--azul-noite)">AS IS</span></div>
+      <h1>Como a carta de serviço chega ao gov.br</h1>
+      <p class="sub">O Admin do Portal Único, da EDS, passo a passo. É a base do TO BE no CMS da X-VIA.</p>
+      <p class="assina">SETDIG — Secretaria-Executiva de Transformação Digital · SGD</p>
+    </div>
+    <div class="painel"><div class="seta">Admin do MS<b>→</b>gov.br</div></div>
+  </div>
+</section>
+
+<!-- 2 em uma frase -->
+<section>
+  <div class="chapeu"><span class="ds-tag tag-asis">AS IS</span><span class="ds-tag tag-analista">visão geral</span></div>
+  <h2>Salvou, sincronizou.</h2>
+  <p style="font-size:24px;max-width:52ch;color:var(--cinza)">Cada vez que o gestor <b>salva</b> a carta no Admin, ela vai para o portal de serviços do gov.br. Ninguém aperta botão de sincronizar.</p>
+  <div class="fluxo">
+    <div><b>Gestor salva</b>a carta ou uma etapa no Admin</div>
+    <div><b>Admin decide</b>criar, editar ou despublicar</div>
+    <div><b>Fila</b>tarefa do Celery, sem travar a tela</div>
+    <div><b>API do gov.br</b>Serpro, o “estaleiro”</div>
+    <div><b>Id volta</b>e fica guardado na carta</div>
+  </div>
+  <div class="rodape"><img src="../assets/img/segov-logo.svg" alt="SEGOV"><span class="onde">Sincronização da carta com o gov.br</span></div>
+</section>
+
+<!-- 3 passo 1 -->
+<section>
+  <div class="passo">
+    <div class="lado">
+      <div class="chapeu"><span class="ds-tag tag-asis">AS IS</span><span class="ds-tag tag-analista">analista</span></div>
+      <div class="num">01</div>
+      <h2>A categoria tem o código do gov.br</h2>
+      <p>Gerenciar → Categorias. Sem a <b>Categoria gov.br</b>, nenhuma carta da categoria vai.</p>
+    </div>
+    <div class="print-moldura"><img class="print" src="../assets/prints/01-categoria-govbr.jpg" alt="Tela Gerenciar Categoria com o campo Categoria gov.br"></div>
+  </div>
+  <div class="rodape"><img src="../assets/img/segov-logo.svg" alt="SEGOV"><span class="onde">Sincronização da carta com o gov.br</span></div>
+</section>
+
+<!-- 4 passo 2 -->
+<section>
+  <div class="passo">
+    <div class="lado">
+      <div class="chapeu"><span class="ds-tag tag-asis">AS IS</span><span class="ds-tag tag-analista">analista</span></div>
+      <div class="num">02</div>
+      <h2>O gestor cadastra ou edita a carta</h2>
+      <p>Gerenciar → Serviços. Nome, público, categoria, órgão, descrição e palavras-chave vão para o gov.br.</p>
+    </div>
+    <div class="print-moldura"><img class="print" src="../assets/prints/03-editar-servico.jpg" alt="Formulário Gerenciar Serviço"></div>
+  </div>
+  <div class="rodape"><img src="../assets/img/segov-logo.svg" alt="SEGOV"><span class="onde">Sincronização da carta com o gov.br</span></div>
+</section>
+
+<!-- 5 passo 3 -->
+<section>
+  <div class="chapeu"><span class="ds-tag tag-asis">AS IS</span><span class="ds-tag tag-analista">analista</span></div>
+  <h2><span style="color:transparent;-webkit-text-stroke:2px var(--azul)">03</span> Ao salvar, o Admin decide</h2>
+  <table class="ds-table" style="margin-top:24px">
+    <tr><th>A carta está…</th><th>No gov.br</th><th>Endpoint</th></tr>
+    <tr><td>Ativa e nunca enviada</td><td><b>Cria</b> e recebe um id</td><td><span class="metodo m-post">POST</span> <code>/servicoEstadual/inserir</code></td></tr>
+    <tr><td>Ativa e já enviada</td><td><b>Atualiza</b></td><td><span class="metodo m-put">PUT</span> <code>/servicoEstadual/editar/{id}</code></td></tr>
+    <tr><td>Inativa ou sem categoria gov.br</td><td><b>Despublica</b></td><td><span class="metodo m-put">PUT</span> <code>/servicoEstadual/despublicar/{id}</code></td></tr>
+    <tr><td>Sem categoria e nunca enviada</td><td>Nada</td><td>—</td></tr>
+  </table>
+  <div class="rodape"><img src="../assets/img/segov-logo.svg" alt="SEGOV"><span class="onde">Sincronização da carta com o gov.br</span></div>
+</section>
+
+<!-- 6 passo 4 -->
+<section>
+  <div class="passo">
+    <div class="lado">
+      <div class="chapeu"><span class="ds-tag tag-asis">AS IS</span><span class="ds-tag tag-analista">analista</span></div>
+      <div class="num">04</div>
+      <h2>As etapas vão depois da carta</h2>
+      <p>Aba Etapas. Só vai quando a carta já tem o id do gov.br, e cada etapa recebe o seu (coluna <b>ID gov.br</b>).</p>
+    </div>
+    <div class="print-moldura"><img class="print" src="../assets/prints/04-etapas-id-govbr.jpg" alt="Etapas da carta com a coluna ID gov.br"></div>
+  </div>
+  <div class="rodape"><img src="../assets/img/segov-logo.svg" alt="SEGOV"><span class="onde">Sincronização da carta com o gov.br</span></div>
+</section>
+
+<!-- 7 implementação -->
+<section>
+  <div class="chapeu"><span class="ds-tag tag-asis">AS IS</span><span class="ds-tag tag-dev">dev</span></div>
+  <h2>Implementação no <code style="font-family:var(--mono);font-size:.8em">k0802-admin</code></h2>
+  <div class="fluxo">
+    <div><b>Gatilho</b>signal <code>post_save</code> de <code>Servicos</code> e <code>Jornada</code></div>
+    <div><b>Regra</b><code>govbr_service_<wbr>integration_handler</code></div>
+    <div><b>Fila</b>Celery <code>govbr_service_task</code> · <code>govbr_step_task</code></div>
+    <div><b>Cliente</b><code>GovBrServices</code> · <code>GovBrSteps</code>, token 12 h em cache</div>
+    <div><b>Grava</b><code>id_servico_govbr</code> · <code>id_etapa_govbr</code></div>
+  </div>
+  <p class="legenda">Django + Celery · variáveis GOVBR_SERVICE_URL, GOVBR_SERVICE_USER, GOVBR_SERVICE_PASSWORD, PORTAL_URL</p>
+  <div class="rodape"><img src="../assets/img/segov-logo.svg" alt="SEGOV"><span class="onde">Sincronização da carta com o gov.br</span></div>
+</section>
+
+<!-- 8 regra em código -->
+<section>
+  <div class="chapeu"><span class="ds-tag tag-asis">AS IS</span><span class="ds-tag tag-dev">dev</span></div>
+  <h2>A regra que decide a operação</h2>
+<pre><code class="language-python" data-trim>
+def govbr_service_integration_handler(service, operation=None):
+    if operation:
+        return govbr_service_integration(service, operation)
+    if service.ativo and not service.id_servico_govbr and service.tema.id_categoria_govbr:
+        govbr_service_integration(service, "inserir")
+    elif service.ativo and service.id_servico_govbr and service.tema.id_categoria_govbr:
+        govbr_service_integration(service, "editar")
+    elif (not service.ativo or not service.tema.id_categoria_govbr) and service.id_servico_govbr:
+        govbr_service_integration(service, "despublicar")
+</code></pre>
+  <p class="legenda">gerenciamento/utils/govbr_service_integration.py — roda a cada save da carta</p>
+  <div class="rodape"><img src="../assets/img/segov-logo.svg" alt="SEGOV"><span class="onde">Sincronização da carta com o gov.br</span></div>
+</section>
+
+<!-- 9 endpoints -->
+<section>
+  <div class="chapeu"><span class="ds-tag tag-asis">AS IS</span><span class="ds-tag tag-dev">endpoints</span></div>
+  <h2>API de serviços estaduais do gov.br</h2>
+  <table class="ds-table">
+    <tr><th>Operação</th><th>Método</th><th>Caminho</th><th>Quando</th></tr>
+    <tr><td>Autenticar</td><td><span class="metodo m-post">POST</span></td><td><code>/autenticar</code></td><td>Sem token em cache</td></tr>
+    <tr><td>Inserir serviço</td><td><span class="metodo m-post">POST</span></td><td><code>/servicoEstadual/inserir</code></td><td>1º save com categoria</td></tr>
+    <tr><td>Editar serviço</td><td><span class="metodo m-put">PUT</span></td><td><code>/servicoEstadual/editar/{id}</code></td><td>Save com id</td></tr>
+    <tr><td>Publicar · despublicar</td><td><span class="metodo m-put">PUT</span></td><td><code>/servicoEstadual/publicar|despublicar/{id}</code></td><td>Lote · inativou</td></tr>
+    <tr><td>Excluir serviço</td><td><span class="metodo m-del">DELETE</span></td><td><code>/servicoEstadual/excluir/{id}</code></td><td>Exclusão</td></tr>
+    <tr><td>Obter serviço</td><td><span class="metodo m-get">GET</span></td><td><code>/servicoEstadual/{id}</code></td><td>Conferência</td></tr>
+    <tr><td>Inserir etapa</td><td><span class="metodo m-post">POST</span></td><td><code>/servicoEstadual/etapa/inserir</code></td><td>Etapa sem id</td></tr>
+    <tr><td>Editar · excluir etapa</td><td><span class="metodo m-put">PUT</span> <span class="metodo m-del">DELETE</span></td><td><code>/servicoEstadual/etapa/editar|excluir/{id}</code></td><td>Save · apagou</td></tr>
+  </table>
+  <p class="legenda">token no cabeçalho authorization · sucesso: {"resposta": id}</p>
+  <div class="rodape"><img src="../assets/img/segov-logo.svg" alt="SEGOV"><span class="onde">Sincronização da carta com o gov.br</span></div>
+</section>
+
+<!-- 10 payload -->
+<section>
+  <div class="chapeu"><span class="ds-tag tag-asis">AS IS</span><span class="ds-tag tag-dev">payload</span></div>
+  <h2>O que vai no corpo</h2>
+  <div class="duas">
+    <div>
+<pre><code class="language-json" data-trim>
+{
+  "uf": "MS",
+  "idCategoria": 9,
+  "nomeServico": "Título - ÓRGÃO - SETOR",
+  "descricaoServico": "...",
+  "statusServico": "P",
+  "tagsServico": "a | b | c",
+  "nomesPopulares": "...",
+  "solicitanteServico": "Cidadão, Empresa",
+  "url": "ms.gov.br/&lt;categoria&gt;/&lt;slug&gt;",
+  "linkServicoDigital": "(igual à url)",
+  "contato": "(67) 0000-0000"
+}
+</code></pre>
+      <p class="legenda">serviço · inserir e editar</p>
+    </div>
+    <div>
+<pre><code class="language-json" data-trim>
+{
+  "idServico": 16551,
+  "ordemEtapa": 1,
+  "nomeEtapa": "Preencher o formulário",
+  "descricaoEtapa": "...",
+  "canaisPrestacaoEtapa": "Online | Presencial",
+  "documentacaoEtapa": "",
+  "tempoDuracao": ""
+}
+</code></pre>
+      <p class="legenda">etapa · inserir e editar</p>
+    </div>
+  </div>
+  <div class="rodape"><img src="../assets/img/segov-logo.svg" alt="SEGOV"><span class="onde">Sincronização da carta com o gov.br</span></div>
+</section>
+
+<!-- 11 pontos fracos -->
+<section>
+  <div class="chapeu"><span class="ds-tag tag-asis">AS IS</span><span class="ds-tag tag-analista">atenção</span></div>
+  <h2>O que o AS IS ensina</h2>
+  <div class="avisos">
+    <div class="aviso"><b>Erro silencioso</b>Se o envio falha, a carta é salva assim mesmo. O erro fica só no log: ninguém é avisado e não há nova tentativa.</div>
+    <div class="aviso"><b>Sem aprovação no meio</b>Sincroniza a cada save. Um rascunho salvo já vai para o gov.br.</div>
+    <div class="aviso"><b>Todos os canais</b>A etapa vai com todos os canais juntos, sem prioridade.</div>
+    <div class="aviso"><b>Etapa órfã</b>Etapa salva antes de a carta ter id não vai, até ser salva de novo.</div>
+  </div>
+  <div class="rodape"><img src="../assets/img/segov-logo.svg" alt="SEGOV"><span class="onde">Sincronização da carta com o gov.br</span></div>
+</section>
+
+<!-- 12 AS IS x TO BE -->
+<section>
+  <div class="chapeu"><span class="ds-tag tag-asis">AS IS</span><span class="ds-tag tag-tobe">TO BE</span></div>
+  <h2>Do AS IS ao TO BE</h2>
+  <table class="ds-table">
+    <tr><th>Tema</th><th>AS IS · Admin EDS</th><th>TO BE · CMS X-VIA</th></tr>
+    <tr><td>Quando envia</td><td>A cada save</td><td><b>Na aprovação</b> do Aprovador</td></tr>
+    <tr><td>Canais da etapa</td><td>Todos</td><td><b>Um só</b>: Digital › Semipresencial › Presencial</td></tr>
+    <tr><td>Erro de envio</td><td>Só no log</td><td>Visível para quem publicou <i>(proposta)</i></td></tr>
+    <tr><td>Categoria gov.br</td><td>No tema</td><td>A definir no CMS</td></tr>
+    <tr><td>Ids do gov.br</td><td>No banco do Admin</td><td>Herdar na migração <i>(a definir)</i></td></tr>
+  </table>
+  <blockquote class="ds-citacao">Decisões: pacote TO BE da carta (#1346152) e Duda, 05/11/2026 (#1373644 · #1372623).</blockquote>
+  <div class="rodape"><img src="../assets/img/segov-logo.svg" alt="SEGOV"><span class="onde">Sincronização da carta com o gov.br</span></div>
+</section>
+
+<!-- 13 checklist -->
+<section>
+  <div class="chapeu"><span class="ds-tag tag-tobe">TO BE</span></div>
+  <h2>Pronto quando o CMS…</h2>
+  <ul class="lista-checa">
+    <li>tem a credencial do Serpro configurada</li>
+    <li>tem o código gov.br em cada categoria</li>
+    <li>envia na aprovação e guarda o id</li>
+    <li>atualiza ao editar e despublica ao inativar</li>
+    <li>manda as etapas na ordem, com um canal só</li>
+    <li>mostra o erro para quem publicou</li>
+    <li>herda os ids do Admin, sem duplicar</li>
+  </ul>
+  <div class="rodape"><img src="../assets/img/segov-logo.svg" alt="SEGOV"><span class="onde">Sincronização da carta com o gov.br</span></div>
+</section>
+
+<!-- 14 fechamento -->
+<section class="capa" data-background-color="#002040">
+  <div class="grade">
+    <div class="texto">
+      <img class="logo-branco" src="../assets/img/segov-logo.svg" alt="SEGOV — Governo de Mato Grosso do Sul">
+      <h1 style="font-size:52px">Guia completo</h1>
+      <p class="sub"><a href="../" style="color:var(--amarelo)">fabioramos-02.github.io/<wbr>sincronizacao-carta-govbr</a></p>
+      <p class="assina">Para o analista, para o dev e o caminho para o TO BE</p>
+    </div>
+    <div class="painel"><div class="seta">AS IS<b>→</b>TO BE</div></div>
+  </div>
+</section>
+
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/plugin/highlight/highlight.min.js"></script>
+<script>Reveal.initialize({ hash: true, slideNumber: "c/t", center: false, width: 1280, height: 800, margin: 0, transition: "fade", plugins: [RevealHighlight] });</script>
+</body>
+</html>
